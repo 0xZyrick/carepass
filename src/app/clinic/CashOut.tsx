@@ -61,7 +61,7 @@ export function CashOut({ verified, refreshKey }: { verified: boolean; refreshKe
       <div className="flex items-center justify-between gap-4">
         <div>
           <div className="text-xs font-semibold text-ink-mute">Ready to cash out</div>
-          <div className="num mt-1 text-3xl font-extrabold">{usd(info.balanceUsd)}</div>
+          <div className="num mt-1 text-3xl font-bold">{usd(info.balanceUsd)}</div>
         </div>
         {!waiting && <Button disabled={busy || !verified || info.balanceUsd < 1} onClick={start} icon={busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Banknote className="h-4 w-4" />}>Cash out</Button>}
       </div>

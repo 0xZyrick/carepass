@@ -20,7 +20,8 @@ export default function Landing() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="container-x grid grid-cols-1 items-center gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-14">
+        <div className="pointer-events-none absolute -left-40 top-24 hidden h-[480px] w-[480px] rounded-full bg-brand-100/50 blur-3xl lg:block" />
+        <div className="container-x relative grid grid-cols-1 items-center gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-14">
           <div className="animate-fade-up">
             <Stamp slant tone="ok"><BadgeCheck className="h-3.5 w-3.5" /> Verified providers only</Stamp>
             <h1 className="mt-6 text-balance font-display text-[44px] font-semibold leading-[1.03] sm:text-6xl lg:text-[68px]">Care for family <span className="text-brand-600">back home.</span></h1>
@@ -33,6 +34,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[460px] animate-fade-up [animation-delay:120ms]">
+            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[44px] bg-brand-100/60 blur-2xl" />
             <div className="receipt-wrap">
               <div className="receipt px-6 pb-10 pt-8">
                 <div className="eyebrow">Care plan</div>
@@ -59,7 +61,7 @@ export default function Landing() {
       </section>
 
       {/* HOW */}
-      <section id="how" className="border-y border-line bg-white/60 py-20 lg:py-28">
+      <section id="how" className="border-y border-line bg-white/70 py-20 lg:py-28">
         <div className="container-x">
           <div className="eyebrow">How it works</div>
           <h2 className="mt-3 max-w-2xl text-balance font-display text-4xl font-semibold sm:text-5xl">From “they need care” to care done.</h2>
@@ -86,7 +88,7 @@ export default function Landing() {
         <p className="mt-4 max-w-xl text-ink-mute">Each plan is a short list of steps with a clear price. Prices shown are estimates until clinics set their own.</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PACKAGES.map((p) => (
-            <article key={p.id} className="card flex flex-col p-6">
+            <article key={p.id} className="card group p-6 transition hover:-translate-y-0.5 hover:shadow-pop">
               <h3 className="text-lg font-bold">{p.title}</h3>
               <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-mute">{p.blurb}</p>
               <div className="mt-4 border-t border-line pt-3 text-sm text-ink-soft">{p.steps.length} steps · about <b>{usd(packageTotal(p) / 100, 0)}</b></div>
@@ -96,7 +98,7 @@ export default function Landing() {
       </section>
 
       {/* SAFE */}
-      <section id="safe" className="border-y border-line bg-white/60 py-20 lg:py-28">
+      <section id="safe" className="border-y border-line bg-white/70 py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
           <div>
             <div className="eyebrow">Why you can trust it</div>
@@ -152,9 +154,10 @@ export default function Landing() {
 
       {/* CTA */}
       <section className="container-x pb-20 lg:pb-28">
-        <div className="rounded-[36px] bg-brand-600 px-6 py-14 text-center text-white sm:px-12">
-          <h2 className="mx-auto max-w-2xl text-balance font-display text-4xl font-semibold sm:text-5xl">Be there for their care, from anywhere.</h2>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="relative overflow-hidden rounded-[36px] bg-brand-600 px-6 py-14 text-center text-white sm:px-12">
+          <div className="grain pointer-events-none absolute inset-0 opacity-50" />
+          <h2 className="relative mx-auto max-w-2xl text-balance font-display text-4xl font-semibold sm:text-5xl">Be there for their care, from anywhere.</h2>
+          <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button href="/signin?mode=signup" size="lg" variant="light">Plan care <ArrowRight className="h-5 w-5" /></Button>
             <Button href="/try" size="lg" className="!bg-brand-700 hover:!bg-brand-800">Try a payment</Button>
           </div>

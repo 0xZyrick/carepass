@@ -22,7 +22,7 @@ export default function Clinics() {
 
   return (
     <div className="animate-fade-in px-5 pb-8 pt-6">
-      <h1 className="text-[28px] font-extrabold">Verified clinics</h1>
+      <h1 className="text-[28px] font-bold">Verified clinics</h1>
       <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-mute"><MapPin className="h-4 w-4" /> Near {b.city}</p>
 
       <div className="relative mt-5">

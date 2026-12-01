@@ -8,3 +8,5 @@ contracts/target/
 .env.local
 node_modules/
 .next/
+
+.vercel

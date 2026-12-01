@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/figtree";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#052619",
+  themeColor: "#062820",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

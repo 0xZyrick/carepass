@@ -188,9 +188,9 @@ export function FundFlow() {
               <div className="card mt-7 p-6 text-center sm:p-8">
                 <label className="eyebrow" htmlFor="amt">Amount (USD)</label>
                 <div className="mt-3 flex items-center justify-center gap-1">
-                  <span className="num text-5xl font-extrabold text-ink-faint sm:text-6xl">$</span>
+                  <span className="num text-5xl font-bold text-ink-faint sm:text-6xl">$</span>
                   <input id="amt" inputMode="decimal" value={amountStr} aria-invalid={!!amountErr} onChange={(e) => setAmountStr(e.target.value.replace(/[^\d.]/g, "").slice(0, 7))}
-                    className="num w-[7ch] max-w-full bg-transparent text-center text-5xl font-extrabold outline-none sm:text-6xl" style={{ width: `${Math.max(2, amountStr.length + 1)}ch` }} />
+                    className="num w-[7ch] max-w-full bg-transparent text-center text-5xl font-bold outline-none sm:text-6xl" style={{ width: `${Math.max(2, amountStr.length + 1)}ch` }} />
                 </div>
                 <div className="mt-2 text-lg font-semibold text-brand-700">≈ {ngn(amount)}</div>
                 {amountErr && <p className="mt-2 text-sm font-medium text-rose-700">{amountErr}</p>}
@@ -239,7 +239,7 @@ export function FundFlow() {
               <dl className="mt-5 space-y-3 border-t border-line pt-5 text-sm">
                 <div className="flex justify-between"><dt className="text-ink-mute">Added to pass</dt><dd className="num font-semibold">{usd(amount)}</dd></div>
                 <div className="flex justify-between"><dt className="text-ink-mute">Rate</dt><dd className="font-semibold">$1 = ₦{FX_RATE.toLocaleString()}</dd></div>
-                <div className="flex justify-between border-t border-line pt-4 text-base"><dt className="font-bold">Total</dt><dd className="num font-extrabold">{usd(amount)}</dd></div>
+                <div className="flex justify-between border-t border-line pt-4 text-base"><dt className="font-bold">Total</dt><dd className="num font-bold">{usd(amount)}</dd></div>
                 <div className="flex justify-between rounded-xl bg-brand-50 px-3.5 py-3 text-brand-800"><dt className="font-semibold">{to.name} can spend</dt><dd className="font-bold">{ngn(amount)}</dd></div>
               </dl>
             )}

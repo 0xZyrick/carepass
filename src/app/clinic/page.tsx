@@ -85,7 +85,7 @@ function Dashboard({ clinic, onEdit }: { clinic: MyClinic; onEdit: () => void })
   const { clinicPayments, refresh } = useStore();
   const [qr, setQr] = useState("");
   const payload = `carepass:clinic:${clinic.id}`;
-  useEffect(() => { QRCode.toDataURL(payload, { margin: 1, width: 640, color: { dark: "#16241d", light: "#ffffff" } }).then(setQr).catch(() => setQr("")); }, [payload]);
+  useEffect(() => { QRCode.toDataURL(payload, { margin: 1, width: 640, color: { dark: "#0B1F1A", light: "#ffffff" } }).then(setQr).catch(() => setQr("")); }, [payload]);
 
   const { today, month, total } = useMemo(() => {
     const now = new Date();

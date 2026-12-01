@@ -25,29 +25,34 @@ export function SponsorShell({ children }: { children: React.ReactNode }) {
   const fundFlow = path.startsWith("/sponsor/fund");
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      {/* Sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-white px-4 py-6 lg:flex">
-        <Link href="/" className="px-3" aria-label="CarePass home"><Logo /></Link>
-        <Link href="/sponsor/fund" className="mt-8 flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-500 text-[15px] font-bold text-white shadow-glow transition hover:bg-brand-600 active:scale-[0.98]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[276px_minmax(0,1fr)]">
+      {/* Sidebar — deep emerald rail; the working surface to its right stays light */}
+      <aside className="relative sticky top-0 hidden h-dvh flex-col bg-brand-950 px-4 py-6 lg:flex">
+        <div className="grain pointer-events-none absolute inset-0 opacity-60" />
+        <Link href="/" className="relative px-3" aria-label="CarePass home"><Logo light /></Link>
+        <Link href="/sponsor/fund" className="relative mt-8 flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-500 text-[15px] font-bold text-white shadow-glow transition hover:bg-brand-400 active:scale-[0.98]">
           <Plus className="h-5 w-5" strokeWidth={2.6} /> Fund care
         </Link>
-        <nav className="mt-6 flex flex-col gap-1" aria-label="Sponsor">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-              className={clsx("flex h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition", isActive(n.href) ? "bg-brand-50 text-brand-800" : "text-ink-soft hover:bg-canvas")}>
-              <n.icon className="h-5 w-5" />{n.label}
-              {n.href === "/sponsor" && requests.length > 0 && <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1.5 text-[11px] font-bold text-white">{requests.length}</span>}
-            </Link>
-          ))}
+        <nav className="relative mt-6 flex flex-col gap-1" aria-label="Sponsor">
+          {NAV.map((n) => {
+            const on = isActive(n.href);
+            return (
+              <Link key={n.href} href={n.href} aria-current={on ? "page" : undefined}
+                className={clsx("flex h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition",
+                  on ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white")}>
+                <n.icon className={clsx("h-5 w-5", on && "text-brand-300")} />{n.label}
+                {n.href === "/sponsor" && requests.length > 0 && <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-sun-400 px-1.5 text-[11px] font-bold text-brand-950">{requests.length}</span>}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="mt-auto space-y-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-line p-3">
+        <div className="relative mt-auto space-y-3">
+          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
             <Avatar initials={initials} hue="sun" size={38} />
             <div className="min-w-0 leading-tight">
-              <div className="truncate text-sm font-bold">{me?.name ?? "…"}</div>
-              <div className="truncate text-xs text-ink-mute">Sponsor</div>
+              <div className="truncate text-sm font-bold text-white">{me?.name ?? "…"}</div>
+              <div className="truncate text-xs text-white/50">Sponsor</div>
             </div>
           </div>
         </div>

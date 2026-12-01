@@ -38,7 +38,7 @@ export function PassCard({
 
       <div className={clsx("absolute inset-x-5", compact ? "bottom-12" : "bottom-14")}>
         <div className="text-[11px] font-semibold uppercase tracking-wider text-white/70">Available care credit</div>
-        <div className={clsx("num mt-1 font-extrabold leading-none", compact ? "text-[30px]" : "text-[38px]")}>
+        <div className={clsx("num mt-1 font-bold leading-none", compact ? "text-[30px]" : "text-[38px]")}>
           {hidden ? "$•••••" : usd(balance)}
         </div>
         <div className="mt-1 text-[13px] font-medium text-white/75">{hidden ? "₦••••••" : `≈ ${ngn(balance)}`}</div>

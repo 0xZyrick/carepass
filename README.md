@@ -2,6 +2,17 @@
 
 Next.js 15 · React 19 · Tailwind 3 · lucide-react. Run: `npm install && npm run dev` → http://localhost:3000
 
+## v17: visual redesign ("porcelain & emerald")
+
+A full styling pass over the whole app. No routes, flows, APIs, database or contract behavior changed.
+
+- **New palette**: warm cream canvas → cool porcelain (`#F2F5F3`), deeper ink, and a slightly softer emerald primary (`#1B9E7A`). Sign-in emails and the favicon follow the same tokens.
+- **New type pairing**: display font is now **Bricolage Grotesque** (headings, prices, pass card) and body is **Plus Jakarta Sans**; numbers stay tabular. Both were already installed via `@fontsource` — no new dependencies.
+- **Sponsor app**: dark emerald sidebar (nav, Fund-care action, account) replacing the white rail; light working surface stays.
+- **Landing page**: softer section backgrounds, a glow behind the hero receipt, hover lift on package cards, grain on the CTA panel; all copy unchanged.
+- **Consistency sweep**: every `font-extrabold` display heading softened to bold (the new display face is heavier at equal weight); ClinicShell header got a bordered pill with chevron; QR/email colors moved to the new tokens.
+- Everything else — sign-in OTP flow, family mobile shell, clinic app, receipts, care plans — keeps its structure; components restyled only via the shared tokens in `tailwind.config.ts` / `globals.css`.
+
 ## Screens & flows
 | Route | What it is |
 |---|---|

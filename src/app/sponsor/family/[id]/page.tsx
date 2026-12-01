@@ -33,7 +33,7 @@ export default function Detail() {
       <div className="mb-8 flex flex-wrap items-center gap-4">
         <Avatar initials={b.initials} hue={b.hue} size={64} />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-3xl font-extrabold sm:text-4xl">{b.fullName}</h1>
+          <h1 className="truncate text-3xl font-bold sm:text-4xl">{b.fullName}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-ink-mute">{b.relation} · {b.city} · {b.phone}</p>
         </div>
         {b.frozen && <Badge tone="iris"><Snowflake className="h-3.5 w-3.5" /> Frozen</Badge>}

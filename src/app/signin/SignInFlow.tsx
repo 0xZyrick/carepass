@@ -98,13 +98,13 @@ export function SignInFlow() {
   return (
     <div className="grid grid-cols-1 min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       {/* Brand panel */}
-      <aside className="relative hidden overflow-hidden bg-brand-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="grain absolute inset-0" />
-        <div className="absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-brand-500/25 blur-3xl" />
+      <aside className="grain relative hidden overflow-hidden bg-brand-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-brand-400/10 blur-3xl" />
         <Link href="/" className="relative"><Logo light /></Link>
         <div className="relative">
           <div className="mx-auto mb-12 max-w-[360px] -rotate-3"><PassCard name="Adebola Okonkwo" balance={186.4} last4="8842" /></div>
-          <h2 className="max-w-md text-4xl font-extrabold leading-tight">Every dollar you send reaches care.</h2>
+          <h2 className="max-w-md font-display text-4xl font-semibold leading-tight">Every dollar you send reaches care.</h2>
           <p className="mt-4 max-w-md text-white/60">Money for care can only be spent at verified clinics, labs and pharmacies, and you see every payment.</p>
         </div>
         <div className="relative text-sm text-white/40">© 2026 CarePass</div>
@@ -119,7 +119,7 @@ export function SignInFlow() {
         <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-8">
           {step === "id" ? (
             <form onSubmit={sendCode} className="animate-fade-up">
-              <h1 className="text-[34px] font-extrabold leading-tight">{signup ? "Create your account" : "Welcome back"}</h1>
+              <h1 className="text-[34px] font-bold leading-tight">{signup ? "Create your account" : "Welcome back"}</h1>
               <p className="mt-2 text-ink-mute">{signup ? "Pick how you will use CarePass." : "Sign in to continue to CarePass."}</p>
 
               <div className="mt-8 grid grid-cols-3 gap-2 rounded-2xl bg-canvas-2 p-1.5" role="tablist" aria-label="I am a">
@@ -157,7 +157,7 @@ export function SignInFlow() {
           ) : (
             <div className="animate-fade-up">
               <button onClick={() => { setStep("id"); setCode(Array(6).fill("")); setErr(""); setDemoCode(null); }} className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink"><ArrowLeft className="h-4 w-4" /> Back</button>
-              <h1 className="text-[34px] font-extrabold leading-tight">Check your inbox</h1>
+              <h1 className="text-[34px] font-bold leading-tight">Check your inbox</h1>
               <p className="mt-2 text-ink-mute">We sent a 6-digit code to <strong className="text-ink">{id}</strong>.</p>
 
               <div className="mt-8 flex justify-between gap-2" onPaste={(e) => { e.preventDefault(); setDigit(0, e.clipboardData.getData("text")); }}>

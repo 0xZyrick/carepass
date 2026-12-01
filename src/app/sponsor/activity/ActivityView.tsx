@@ -43,7 +43,7 @@ export function ActivityView() {
 
       <div className="mb-5 grid grid-cols-3 gap-3">
         {[["Added", usd(sum("topup"), 0), "text-brand-700"], ["Spent on care", usd(sum("payment"), 0), "text-ink"], ["Not allowed", usd(sum("blocked"), 0), "text-rose-700"]].map(([l, v, c]) => (
-          <div key={l} className="card p-3.5 sm:p-5"><div className="text-[11px] font-semibold text-ink-mute sm:text-xs">{l}</div><div className={clsx("num mt-1 text-xl font-extrabold sm:text-2xl", c)}>{v}</div></div>
+          <div key={l} className="card p-3.5 sm:p-5"><div className="text-[11px] font-semibold text-ink-mute sm:text-xs">{l}</div><div className={clsx("num mt-1 text-xl font-bold sm:text-2xl", c)}>{v}</div></div>
         ))}
       </div>
 

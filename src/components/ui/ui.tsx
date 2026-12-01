@@ -18,7 +18,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
       <span className="relative grid h-8 w-8 place-items-center rounded-[10px] bg-brand-500 shadow-[inset_0_-3px_0_rgba(0,0,0,.12)]">
         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21Z" />
-          <path d="M12 11.5v4M10 13.5h4" stroke="#CFF0E0" />
+          <path d="M12 11.5v4M10 13.5h4" stroke="#D3EEC1" />
         </svg>
       </span>
       <span className={clsx("font-display text-[21px] font-semibold tracking-tight", light ? "text-white" : "text-ink")}>
@@ -29,15 +29,16 @@ export function Logo({ light = false, className }: { light?: boolean; className?
 }
 
 /* ---------- Button ---------- */
-type Variant = "primary" | "dark" | "soft" | "ghost" | "outline" | "danger" | "light";
+type Variant = "primary" | "dark" | "soft" | "ghost" | "outline" | "danger" | "light" | "glass";
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-brand-500 text-white shadow-[0_1px_0_rgba(255,255,255,.2)_inset,0_6px_16px_-6px_rgba(0,168,107,.7)] hover:bg-brand-600",
+  primary: "bg-brand-500 text-white shadow-[0_1px_0_rgba(255,255,255,.2)_inset,0_8px_20px_-8px_rgba(27,158,122,.7)] hover:bg-brand-600",
   dark: "bg-ink text-white hover:bg-brand-950",
   soft: "bg-brand-50 text-brand-800 hover:bg-brand-100",
   ghost: "text-ink-soft hover:bg-canvas-2",
   outline: "border border-line-strong bg-white text-ink hover:border-ink-faint",
   danger: "bg-rose-50 text-rose-700 hover:bg-rose-100",
   light: "bg-white text-brand-900 hover:bg-brand-50",
+  glass: "bg-white/10 text-white ring-1 ring-white/25 backdrop-blur hover:bg-white/20",
 };
 const SIZES = {
   sm: "h-9 px-3.5 text-[13px] gap-1.5",
@@ -71,9 +72,9 @@ export function Button({ variant = "primary", size = "md", href, full, icon, cla
 
 /* ---------- Hues ---------- */
 export const HUE: Record<Hue, { bg: string; soft: string; text: string; ring: string }> = {
-  brand: { bg: "bg-gradient-to-br from-brand-400 to-brand-700", soft: "bg-brand-50", text: "text-brand-700", ring: "#00A86B" },
+  brand: { bg: "bg-gradient-to-br from-brand-400 to-brand-700", soft: "bg-brand-50", text: "text-brand-700", ring: "#1B9E7A" },
   iris: { bg: "bg-gradient-to-br from-[#8A83F5] to-iris-700", soft: "bg-iris-50", text: "text-iris-700", ring: "#6C63F0" },
-  sun: { bg: "bg-gradient-to-br from-sun-400 to-[#D98A0B]", soft: "bg-sun-50", text: "text-sun-600", ring: "#F5B83D" },
+  sun: { bg: "bg-gradient-to-br from-sun-400 to-[#C97F0A]", soft: "bg-sun-50", text: "text-sun-600", ring: "#E8A93C" },
   rose: { bg: "bg-gradient-to-br from-[#F27A6E] to-rose-700", soft: "bg-rose-50", text: "text-rose-700", ring: "#E5594B" },
 };
 
@@ -239,7 +240,7 @@ export function Empty({ icon, title, sub }: { icon: ReactNode; title: string; su
 export const EyeIcon = Eye;
 
 /* ---------- Deterministic QR-style pattern ---------- */
-export function QRPattern({ seed, size = 200, fg = "#10231C" }: { seed: string; size?: number; fg?: string }) {
+export function QRPattern({ seed, size = 200, fg = "#0B1F1A" }: { seed: string; size?: number; fg?: string }) {
   const N = 25;
   const cells = useMemo(() => {
     let h = 2166136261;

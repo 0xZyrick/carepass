@@ -46,7 +46,6 @@ export type AnchorStatus = { state: "pending" | "completed" | "failed"; status: 
 export async function anchorDepositStatus(sponsorId: string, anchorTxId: string): Promise<AnchorStatus> {
   const { token, a } = await authFor(sponsorId);
   const tx = (await (await a.sep24()).getTransactionBy({ authToken: token, id: anchorTxId })) as { status: string; amount_out?: string; stellar_transaction_id?: string };
-  console.log("[anchor tx]", JSON.stringify(tx));
   const failed = ["error", "expired", "no_market", "too_small", "too_large", "refunded"];
   const state = tx.status === "completed" ? "completed" : failed.includes(tx.status) ? "failed" : "pending";
   const cents = Math.round(parseFloat(tx.amount_out ?? "0") * 100) || 0;

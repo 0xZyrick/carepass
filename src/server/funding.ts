@@ -37,7 +37,7 @@ export async function fundingView(id: string) {
 }
 
 /** Credits a pass from a completed anchor deposit, exactly once, for the amount that actually arrived. */
-export async function applyAnchorResult(fundingId: string, r: { state: "pending" | "completed" | "failed"; cents: number; stellarTx?: string }) {
+export async function applyAnchorResult(fundingId: string, r: { state: "pending" | "completed" | "failed"; cents: number; stellarTx?: string; method?: string }) {
   if (r.state !== "completed" || r.cents <= 0) {
     if (r.state === "failed") await db.update(schema.funding).set({ status: "failed" }).where(and(eq(schema.funding.id, fundingId), isNull(schema.funding.creditedAt)));
     return { credited: false, status: r.state };
@@ -50,7 +50,7 @@ export async function applyAnchorResult(fundingId: string, r: { state: "pending"
   if (!claimed) return { credited: false, status: "completed" };
   await db.update(schema.pass).set({ balanceCents: sql`${schema.pass.balanceCents} + ${claimed.creditCents}` }).where(eq(schema.pass.id, claimed.passId));
   const ledgerId = uid();
-  await db.insert(schema.ledger).values({ id: ledgerId, passId: claimed.passId, kind: "topup", amountCents: claimed.creditCents, method: "Stellar USDC", ref: refCode(), chainTx: r.stellarTx ?? null });
+  await db.insert(schema.ledger).values({ id: ledgerId, passId: claimed.passId, kind: "topup", amountCents: claimed.creditCents, method: r.method ?? "Stellar USDC", ref: refCode(), chainTx: r.stellarTx ?? null });
   await db.delete(schema.topupRequest).where(eq(schema.topupRequest.passId, claimed.passId));
   await depositFor(claimed.passId); // moves the USDC from the sponsor's account into the pass's vault
   return { credited: true, status: "completed" };
